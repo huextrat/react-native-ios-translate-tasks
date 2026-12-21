@@ -4027,7 +4027,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"baseline-browser-mapping@npm:^2.11.37":
+"baseline-browser-mapping@npm:^2.11.45":
   version: 2.11.45
   resolution: "baseline-browser-mapping@npm:2.11.45"
   bin:
@@ -4127,17 +4127,17 @@ __metadata:
   linkType: hard
 
 "browserslist@npm:^4.24.0, browserslist@npm:^4.29.4, browserslist@npm:^4.29.6":
-  version: 4.29.6
-  resolution: "browserslist@npm:4.29.6"
+  version: 4.30.0
+  resolution: "browserslist@npm:4.30.0"
   dependencies:
-    baseline-browser-mapping: "npm:^2.11.37"
-    caniuse-lite: "npm:^1.0.30001826"
-    electron-to-chromium: "npm:^1.5.486"
-    node-releases: "npm:^2.0.64"
+    baseline-browser-mapping: "npm:^2.11.45"
+    caniuse-lite: "npm:^1.0.30001835"
+    electron-to-chromium: "npm:^1.5.513"
+    node-releases: "npm:^2.0.70"
     update-browserslist-db: "npm:^1.4.0"
   bin:
     browserslist: cli.js
-  checksum: 10c0/ee0469b488aa66af1b97bb1042eadcca06f6c4823358a9eb3da8dd567b28aeccf3e5c8e58ebbf0cbada2af98df5f60b37d82ca555a1529216ba94aa8518133ec
+  checksum: 10c0/87264522d89744c2078ec23130ecde05a666cf2460e26e5a6f510f7208686ea5ab26d7302bdd4bbfca38dfeff844608028f9ac9716fa9ce5a06ff4c01e6a18b8
   languageName: node
   linkType: hard
 
@@ -4233,7 +4233,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"caniuse-lite@npm:^1.0.30001826":
+"caniuse-lite@npm:^1.0.30001835":
   version: 1.0.30001835
   resolution: "caniuse-lite@npm:1.0.30001835"
   checksum: 10c0/e471c4c5becc8e4d9c2339ca024c5a190a6dcbb092d91b07f2e444d4df0cc9006b482c395e7f16a3650176ce1bb7e285348797d7191d32487ddd69d0b13af95b
@@ -4868,7 +4868,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"electron-to-chromium@npm:^1.5.486":
+"electron-to-chromium@npm:^1.5.513":
   version: 1.5.513
   resolution: "electron-to-chromium@npm:1.5.513"
   checksum: 10c0/02038849e92cc6e06f20cf83def5aaa7121e9deba6f82bf7b999691adf7c93182590eb0296505102516b65b5ae8f1378a2d6fd0437e0f2f48c47d01dfa9c9d90
@@ -7390,7 +7390,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"node-releases@npm:^2.0.64":
+"node-releases@npm:^2.0.70":
   version: 2.0.70
   resolution: "node-releases@npm:2.0.70"
   checksum: 10c0/54d21b25ebbca612597d79a20d720b3b09717e9364e363532885813b7c977d496e68adc29d29247bc5eb10103cc20b7f632b7ecfed4abb95b27834ab391de3ed
