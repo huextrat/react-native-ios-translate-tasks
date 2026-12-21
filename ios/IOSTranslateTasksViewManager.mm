@@ -1,3 +1,6 @@
+// Legacy architecture view manager, for CocoaPods builds on React Native
+// versions that still support it. Swift Package Manager builds (React Native
+// 0.87+, New Architecture only) leave it out, see Package.swift.
 #import <React/RCTViewManager.h>
 #import <React/RCTUIManager.h>
 #import <React/RCTComponent.h>
