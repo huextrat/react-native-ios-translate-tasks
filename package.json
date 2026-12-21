@@ -14,6 +14,7 @@
     "ios",
     "cpp",
     "*.podspec",
+    "Package.swift",
     "react-native.config.js",
     "!ios/build",
     "!android/build",
@@ -117,6 +118,9 @@
       }
     },
     "includesGeneratedCode": true
+  },
+  "swiftpmConfig": {
+    "name": "IOSTranslateTasks"
   },
   "create-react-native-library": {
     "languages": "kotlin-objc",

@@ -3,7 +3,9 @@
 #import <React/RCTConvert.h>
 #import <React/RCTFabricComponentsPlugins.h>
 
-#if __has_include("IOSTranslateTasks/IOSTranslateTasks-Swift.h")
+#if SWIFT_PACKAGE
+#import "IOSTranslateTasksSwiftPM.h"
+#elif __has_include("IOSTranslateTasks/IOSTranslateTasks-Swift.h")
 #import "IOSTranslateTasks/IOSTranslateTasks-Swift.h"
 #else
 #import "IOSTranslateTasks-Swift.h"

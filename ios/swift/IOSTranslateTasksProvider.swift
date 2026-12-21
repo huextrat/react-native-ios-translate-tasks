@@ -1,5 +1,4 @@
 import UIKit
-import React
 import SwiftUI
 
 extension UIView {
@@ -14,12 +13,18 @@ extension UIView {
     }
 }
 
-public typealias RCTBubblingEventBlock = @convention(block) (_ body: [AnyHashable: Any]?) -> Void
+/// Event callback. Its Objective-C type, `void (^)(NSDictionary *)`, matches
+/// React Native's `RCTDirectEventBlock`, so this file needs no React import and
+/// can be built as its own Swift target (Swift Package Manager).
+public typealias IOSTranslateTasksEventBlock = ([String: Any]) -> Void
 
-@objc public class IOSTranslateTasksProvider: UIView {
+// The explicit Objective-C name keeps the class name independent of the Swift
+// module (the pod with CocoaPods, a separate Swift target with SwiftPM).
+@objc(IOSTranslateTasksProvider)
+public class IOSTranslateTasksProvider: UIView {
     private var props = Props()
     private var hostingController: UIHostingController<AnyView>?
-    
+
     @objc public var texts: [String] = [] {
         didSet {
             props.texts = texts
@@ -38,7 +43,7 @@ public typealias RCTBubblingEventBlock = @convention(block) (_ body: [AnyHashabl
         }
     }
 
-    @objc public var onSuccess: RCTBubblingEventBlock? {
+    @objc public var onSuccess: IOSTranslateTasksEventBlock? {
         didSet {
             props.onSuccess = { [weak self] translatedTexts in
                 self?.onSuccess?(["translatedTexts": translatedTexts])
@@ -46,7 +51,7 @@ public typealias RCTBubblingEventBlock = @convention(block) (_ body: [AnyHashabl
         }
     }
 
-    @objc public var onError: RCTBubblingEventBlock? {
+    @objc public var onError: IOSTranslateTasksEventBlock? {
         didSet {
             props.onError = { [weak self] error in
                 self?.onError?(["error": error])
@@ -69,12 +74,12 @@ public typealias RCTBubblingEventBlock = @convention(block) (_ body: [AnyHashabl
         super.layoutSubviews()
         setupView()
     }
-    
+
     private func setupView() {
         if self.hostingController != nil {
             return
         }
-        
+
         if #available(iOS 18.0, *) {
           let translateTasks = IOSTranslateTasks(props: props)
           self.hostingController = UIHostingController(rootView: AnyView(translateTasks))
@@ -83,8 +88,26 @@ public typealias RCTBubblingEventBlock = @convention(block) (_ body: [AnyHashabl
               hostingController.view.isHidden = !shouldTranslate
               addSubview(hostingController.view)
               hostingController.view.pinEdges(to: self)
-              reactAddController(toClosestParent: hostingController)
+              addToClosestParentViewController(hostingController)
           }
+        }
+    }
+
+    /// Same as React Native's `reactAddControllerToClosestParent:`, without
+    /// depending on React: attach the controller to the first view controller
+    /// found above this view in the responder chain.
+    private func addToClosestParentViewController(_ controller: UIViewController) {
+        guard controller.parent == nil else {
+            return
+        }
+        var responder: UIResponder? = superview
+        while let current = responder {
+            if let parent = current as? UIViewController {
+                parent.addChild(controller)
+                controller.didMove(toParent: parent)
+                return
+            }
+            responder = current.next
         }
     }
 }
