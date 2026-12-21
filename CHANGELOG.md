@@ -1,5 +1,12 @@
 # Changelog
 
+# [1.3.0](https://github.com/huextrat/react-native-ios-translate-tasks/compare/v1.2.1...v1.3.0) (2026-12-21)
+
+
+### Features
+
+* **ios:** support Swift Package Manager ([#438](https://github.com/huextrat/react-native-ios-translate-tasks/issues/438)) ([803d53b](https://github.com/huextrat/react-native-ios-translate-tasks/commit/803d53bdfe6e85f38500cd92dabe759f831ce463))
+
 ## [1.2.1](https://github.com/huextrat/react-native-ios-translate-tasks/compare/v1.2.0...v1.2.1) (2026-09-07)
 
 
